@@ -24,8 +24,8 @@ Plan limits are enforced by the server, not just copy: when the monthly text-bac
 ## Features
 
 - **Landing page** with pricing toggle (monthly/yearly) and a live ROI calculator (labelled estimate)
-- **Revenue Recovery Dashboard** (hero feature): one panel answering the owner's 5 questions from recorded data — calls missed (last 30 days + all time), quotes with no response (+ value waiting), unpaid invoices (+ total outstanding), customers recontacted (leads + follow-ups sent), and potential revenue recovered as a clearly labelled estimate with its basis shown. Also appointments at risk (upcoming unconfirmed, no-shows) and reviews requested. Served by `GET /api/recovery-summary`
-- **Dashboard**: stats (missed calls, texts, replies, booked, reviews asked, estimated recovered revenue), lead inbox with status pipeline (new → texted → replied → booked / lost), manual lead entry, missed-call simulator
+- **Revenue Recovery Dashboard** (hero feature, locked structure): Revenue Overview with 4 big numbers from recorded data — missed calls, quotes unanswered, unpaid invoices ($ outstanding), customers re-contacted — then two separate cards that are never mixed: **ESTIMATED POTENTIAL RECOVERY** (estimate only, formula shown) and **ACTUAL RECOVERED (VERIFIED)** (verified bookings + payments received only). Also appointments at risk and reviews requested. Served by `GET /api/recovery-summary`
+- **Dashboard**: stats (missed calls, texts, replies, booked, reviews asked), lead inbox with status pipeline (new → texted → replied → booked / lost), manual lead entry, missed-call simulator
 - **Message templates** with `{name}` `{business}` `{link}` variables
 - **Review link builder**: paste a Google review link, get a copyable request message and a printable counter card
 - **Missed-call webhook** compatible with Twilio voice status callbacks (form fields `From`, `To`, `CallStatus`) and plain JSON
@@ -78,7 +78,7 @@ Any host that runs a long-lived Node process works: a $5 VPS, Railway, Render, F
 | `GET/PUT /api/templates` | Message templates |
 | `GET/PUT /api/settings` | Business name, phone, review link, plan |
 | `GET /api/stats` | Dashboard statistics, incl. plan, usedThisMonth, limit, trial days left |
-| `GET /api/recovery-summary` | Revenue Recovery Dashboard: missed calls, quotes awaiting response, unpaid invoices, customers recontacted, appointments at risk, reviews requested, potential revenue recovered (labelled estimate with basis) |
+| `GET /api/recovery-summary` | Revenue Recovery Dashboard: missed calls, quotes unanswered, unpaid invoices, customers re-contacted, appointments at risk, reviews requested, `potentialRecovery` (labelled estimate) and `actualRecovered` (verified only), never mixed |
 | `POST /api/webhook/missed-call` | Twilio form fields or JSON `{phone, name}` |
 | `POST /api/webhook/sms` | Inbound SMS (STOP handling, replies) |
 | `GET/POST /api/quotes` · `PATCH/DELETE /api/quotes/:id` | Quote follow-up module |
@@ -90,7 +90,7 @@ Any host that runs a long-lived Node process works: a $5 VPS, Railway, Render, F
 
 ## Positioning rules
 
-CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments. It is **revenue recovery software**, not SMS automation, and not just a cheap $19/month tool: the Revenue Recovery Dashboard shows owners their missed calls, unanswered quotes, unpaid invoices, recontacted customers and estimated recovered revenue. The objective is not selling software; it is helping business owners identify and recover their lost revenue.
+CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments. It is **revenue recovery software**, not SMS automation, and not just a cheap $19/month tool: the Revenue Recovery Dashboard shows owners their missed calls, unanswered quotes, unpaid invoices and re-contacted customers, with estimated potential recovery and verified actual recovered kept strictly separate. The objective is not selling software; it is helping business owners identify and recover their lost revenue.
 
 ### The 5 non-negotiable rules
 
@@ -101,12 +101,15 @@ CallBackly helps plumbers and HVAC businesses recover revenue lost through misse
 5. SMS delivery, compliance and operating costs tested before product launch.
 
 - Sourced market stats used on the landing page: 69% of missed calls got no callback within 48 hours (Quo, 16.7M missed calls, 2026); 59% of small businesses have invoices overdue 30+ days, average $17.7K owed (Intuit QuickBooks 2026 Late Payments Report).
-- Potential revenue recovered is always labelled an estimate with its basis: recorded booked job values + (booked jobs without a recorded value × average job value from settings) + recorded amounts of paid invoices that were chased.
+- **Potential vs actual, never mixed.** *Potential recovery* is an estimated amount only: `eligible opportunities × estimated conversion rate × average job value`, where eligible opportunities = missed calls not yet booked + quotes awaiting response + unpaid invoices (each counted once). Conversion rate (default 25%) and average job value (default $350) are editable in Settings. It is labelled "Illustrative estimate, not actual recovered revenue."
+- *Actual recovered* is a verified amount only: booked leads with a recorded job value > 0, plus invoices recorded as paid at their recorded amount. **SMS delivered ≠ recovered revenue.** A texted/replied lead, or a booking with no recorded value, adds $0 to actual recovered.
 - **Self-built, not white-label.** CallBackly is our own codebase: zero platform cost and full control over features and pricing. SMS runs through Twilio when live; no automation platform takes a cut or sets the limits.
 
-### Launch order
+### Launch order and first milestone
 
 Working product first, then real-world testing, then paid launch. A beautiful dashboard alone is not product validation: SMS delivery, compliance and operating costs must be tested with real businesses before charging.
+
+**First milestone: first real customer.** Give the first 5 plumbers/HVAC businesses a free pilot and test the product on their actual calls and follow-ups. Measure: how many missed calls were recovered, how many customers replied, how many quotes were accepted, and how many payments were actually received. Muse builds the product; real customers prove its value. That is the difference between a software project and a real business.
 
 ## Honest status
 

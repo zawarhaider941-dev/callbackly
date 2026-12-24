@@ -20,7 +20,7 @@ Good targets: businesses with a Google listing, 4+ stars, under ~150 reviews, a 
 
 ## Positioning and the 5 non-negotiable rules
 
-CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments. Do not sell it as a cheap $19/month texting tool. Sell the Revenue Recovery Dashboard: how many calls were missed, how many quotes got no response, how many invoices are unpaid, how many customers were recontacted, and how much potential revenue was recovered (labelled estimate). The objective is not selling software; it is helping business owners identify and recover their lost revenue.
+CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments. Do not sell it as a cheap $19/month texting tool. Sell the Revenue Recovery Dashboard: missed calls, quotes unanswered, unpaid invoices ($), customers re-contacted — then two separate numbers that are never mixed: estimated potential recovery (estimate only) and actual recovered (verified bookings + payments received only). The objective is not selling software; it is helping business owners identify and recover their lost revenue.
 
 1. No fake statistics.
 2. No guaranteed revenue claims.
@@ -29,6 +29,13 @@ CallBackly helps plumbers and HVAC businesses recover revenue lost through misse
 5. SMS delivery, compliance and operating costs tested before product launch.
 
 Launch order: working product, then real-world testing, then paid launch. A beautiful dashboard alone is not product validation.
+
+**Potential vs actual (say it exactly like this in demos):**
+- **Potential recovery** = estimated amount only. Formula: eligible opportunities × estimated conversion rate × average job value. Eligible opportunities = missed calls not yet booked + quotes awaiting response + unpaid invoices. Always labelled: "Illustrative estimate, not actual recovered revenue."
+- **Actual recovered** = verified amount only: payments received, or completed bookings with a recorded job value.
+- **SMS delivered ≠ recovered revenue.** Never present a delivered text, a reply, or the potential estimate as money recovered. Sample dashboard numbers are illustrative data, not actual business results.
+
+**First milestone: first real customer.** Give the first 5 plumbers/HVAC businesses a free pilot. Test on their actual calls and follow-ups, then measure: missed calls recovered, customers who replied, quotes accepted, payments actually received. Muse builds the product; real customers prove its value. That is the difference between a software project and a real business.
 
 ## Rules before any outreach
 

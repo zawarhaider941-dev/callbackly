@@ -36,6 +36,7 @@ const DEFAULT_SETTINGS = {
   trialEndsAt: null,
   trialUsed: false,
   avgJobValue: 350,
+  conversionRate: 0.25,
 };
 
 function seedDb() {
@@ -358,6 +359,7 @@ async function handleApi(req, res, url) {
     if (typeof b.plan === 'string' && !L.PLANS[b.plan]) return sendJson(res, 400, { error: 'invalid plan' });
     for (const k of ['businessName', 'phone', 'reviewLink', 'plan']) if (typeof b[k] === 'string') db.settings[k] = b[k];
     if (Number(b.avgJobValue) > 0) db.settings.avgJobValue = Number(b.avgJobValue);
+    if (b.conversionRate !== undefined && Number.isFinite(Number(b.conversionRate)) && Number(b.conversionRate) >= 0 && Number(b.conversionRate) <= 1) db.settings.conversionRate = Number(b.conversionRate);
     saveDb(db);
     return sendJson(res, 200, { settings: db.settings, planInfo: planInfo() });
   }
@@ -379,8 +381,9 @@ async function handleApi(req, res, url) {
       demoMode: !twilioConfigured(),
     });
   }
-  /* Revenue Recovery Dashboard: recorded counts + clearly labelled
-     estimate (see lib/logic.js recoverySummary for the formula). */
+  /* Revenue Recovery Dashboard: recorded counts, estimated potential
+     recovery and verified actual recovered, never mixed
+     (see lib/logic.js recoverySummary for the definitions). */
   if (p === '/api/recovery-summary' && method === 'GET') {
     return sendJson(res, 200, { summary: L.recoverySummary(db, db.settings), demoMode: !twilioConfigured() });
   }

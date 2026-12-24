@@ -15,9 +15,22 @@
 
 <div class="wrap">
   <div class="card" id="recoveryPanel" style="margin-top:24px">
-    <h2 style="margin:0 0 4px">Revenue Recovery</h2>
-    <p class="hint" style="margin:0">Your lost revenue, identified from your own recorded activity. The recovered figure is an estimate, not a promise.</p>
+    <h2 style="margin:0 0 4px">Revenue Recovery Dashboard</h2>
+    <p class="hint" style="margin:0">Revenue Overview <span id="recoveryDemoTag" class="pill" style="display:none">Illustrative data</span></p>
     <div class="stats" id="recoveryStats" style="margin:18px 0 0"></div>
+    <div class="two" style="margin-top:6px">
+      <div class="card" style="margin:0">
+        <div class="l" style="color:var(--muted);font-size:.85rem;letter-spacing:.04em">ESTIMATED POTENTIAL RECOVERY</div>
+        <div class="n" id="potentialRecoveryAmount" style="font-size:2.2rem;font-weight:800">—</div>
+        <p class="hint" style="margin:6px 0 0">Illustrative estimate, not actual recovered revenue.</p>
+        <p class="hint" id="potentialRecoveryFormula" style="margin:6px 0 0"></p>
+      </div>
+      <div class="card" style="margin:0">
+        <div class="l" style="color:var(--muted);font-size:.85rem;letter-spacing:.04em">ACTUAL RECOVERED (VERIFIED)</div>
+        <div class="n" id="actualRecoveredAmount" style="font-size:2.2rem;font-weight:800">—</div>
+        <p class="hint" id="actualRecoveredBasis" style="margin:6px 0 0"></p>
+      </div>
+    </div>
     <p class="hint" id="recoveryBasis"></p>
   </div>
   <div class="card" id="planCard" style="margin-top:24px"></div>
@@ -170,7 +183,8 @@
       <label>Business name</label><input id="set-businessName">
       <label>Business phone</label><input id="set-phone">
       <label>Google review link</label><input id="set-reviewLink">
-      <label>Average job value ($) — used for recovered revenue estimate</label><input id="set-avgJobValue" type="number" min="1">
+      <label>Average job value ($) — used in the potential recovery estimate</label><input id="set-avgJobValue" type="number" min="1">
+      <label>Estimated conversion rate (%) — used in the potential recovery estimate</label><input id="set-conversionRate" type="number" min="0" max="100" step="1">
       <label>Plan</label>
       <select id="set-plan">
         <option value="free">Free — $0, 5 text-backs/month</option>

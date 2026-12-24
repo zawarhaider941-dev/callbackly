@@ -20,26 +20,42 @@ document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click',
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tab.dataset.panel));
 }));
 
-/* Revenue Recovery panel: the owner's 5 questions, big numbers.
-   Potential revenue recovered is always labelled an estimate with
-   its basis shown underneath. */
+/* Revenue Recovery Dashboard (locked structure): Revenue Overview
+   with 4 big numbers, then two separate cards that are never mixed:
+   ESTIMATED POTENTIAL RECOVERY (estimate only) and ACTUAL RECOVERED
+   (verified bookings + payments only). A delivered text is not
+   recovered revenue. */
 async function loadRecovery() {
-  const { summary: s } = await api('/api/recovery-summary');
-  const p = s.potentialRevenueRecovered;
+  const { summary: s, demoMode } = await api('/api/recovery-summary');
+  const p = s.potentialRecovery;
+  const a = s.actualRecovered;
+  $('recoveryDemoTag').style.display = demoMode ? 'inline-block' : 'none';
   const cards = [
-    [s.missedCalls.last30Days, `Calls missed (last 30 days) · ${s.missedCalls.total} all time`],
-    [s.quotesAwaitingResponse.count, `Quotes with no response · $${s.quotesAwaitingResponse.totalValue.toLocaleString()} waiting`],
-    [s.unpaidInvoices.count, `Unpaid invoices · $${s.unpaidInvoices.totalOutstanding.toLocaleString()} outstanding`],
-    [s.customersRecontacted.total, `Customers recontacted · ${s.customersRecontacted.leadsRecontacted} leads + ${s.customersRecontacted.followupsSent} follow-ups`],
-    ['$' + p.estimatedTotal.toLocaleString(), 'Potential revenue recovered (estimate)'],
+    [s.missedCalls.total, `Missed calls · ${s.missedCalls.last30Days} in the last 30 days`],
+    [s.quotesAwaitingResponse.count, `Quotes unanswered · $${s.quotesAwaitingResponse.totalValue.toLocaleString()} waiting`],
+    ['$' + s.unpaidInvoices.totalOutstanding.toLocaleString(), `Unpaid invoices · ${s.unpaidInvoices.count} invoices`],
+    [s.customersRecontacted.total, `Customers re-contacted · ${s.customersRecontacted.leadsRecontacted} leads + ${s.customersRecontacted.followupsSent} follow-ups`],
   ];
   $('recoveryStats').innerHTML = cards.map(([n, l]) =>
     `<div class="stat"><div class="n" style="font-size:2.2rem">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('potentialRecoveryAmount').textContent = '$' + p.amount.toLocaleString();
+  $('potentialRecoveryFormula').textContent =
+    `Formula: ${p.formula} = ${p.eligibleOpportunities} eligible opportunities ` +
+    `(${p.eligibleBreakdown.missedCallsNotBooked} missed calls not yet booked + ` +
+    `${p.eligibleBreakdown.quotesAwaitingResponse} quotes unanswered + ` +
+    `${p.eligibleBreakdown.unpaidInvoices} unpaid invoices) x ` +
+    `${Math.round(p.conversionRate * 100)}% x $${p.avgJobValue.toLocaleString()}. ` +
+    `Change the rate and job value in Settings.`;
+  $('actualRecoveredAmount').textContent = '$' + a.amount.toLocaleString();
+  $('actualRecoveredBasis').textContent =
+    `${a.verifiedBookings} verified booking${a.verifiedBookings === 1 ? '' : 's'} ` +
+    `($${a.verifiedBookingRevenue.toLocaleString()}) + ${a.verifiedPayments} payment${a.verifiedPayments === 1 ? '' : 's'} received ` +
+    `($${a.verifiedPaymentRevenue.toLocaleString()}). Verified bookings + payments received only. ` +
+    `A delivered text is not recovered revenue.`;
   $('recoveryBasis').textContent =
-    `Estimate basis: $${p.recordedTotal.toLocaleString()} recorded (booked jobs with a recorded value + paid invoices that were chased) ` +
-    `+ $${p.estimatedBookedRevenue.toLocaleString()} estimated (${p.basis.bookedWithoutRecordedValue} booked jobs x $${p.basis.avgJobValue.toLocaleString()} average job value from settings). ` +
     `Appointments at risk: ${s.appointmentsAtRisk.upcomingUnconfirmed} upcoming unconfirmed, ${s.appointmentsAtRisk.noShows} no-shows. ` +
-    `Reviews requested: ${s.reviewsRequested}. This is an estimate from recorded activity, not a promise of recovered revenue.`;
+    `Reviews requested: ${s.reviewsRequested}.` +
+    (demoMode ? ' Illustrative data — sample numbers, not actual business results.' : '');
 }
 
 async function loadStats() {
@@ -52,7 +68,6 @@ async function loadStats() {
     [stats.replied, 'Replies'],
     [stats.booked, 'Jobs booked'],
     [stats.reviewsAsked, 'Reviews asked'],
-    ['$' + stats.estimatedRecoveredRevenue.toLocaleString(), 'Est. recovered revenue'],
     ['$' + (stats.openQuoteValue || 0).toLocaleString(), 'Open quote value'],
     ['$' + (stats.recoveredQuoteValue || 0).toLocaleString(), 'Quotes accepted'],
     ['$' + (stats.outstandingTotal || 0).toLocaleString(), 'Invoices outstanding'],
@@ -190,6 +205,7 @@ async function loadSettings() {
   $('set-reviewLink').value = settings.reviewLink || '';
   $('reviewLink').value = settings.reviewLink || '';
   $('set-avgJobValue').value = settings.avgJobValue || 350;
+  $('set-conversionRate').value = Math.round((settings.conversionRate ?? 0.25) * 100);
   $('set-plan').value = settings.plan || 'free';
   $('twilioState').textContent = r.twilioConfigured
     ? 'Twilio is connected. Real SMS sending is ON.'
@@ -204,6 +220,7 @@ $('saveSettings').addEventListener('click', async () => {
       phone: $('set-phone').value.trim(),
       reviewLink: $('set-reviewLink').value.trim(),
       avgJobValue: Number($('set-avgJobValue').value),
+      conversionRate: Math.min(100, Math.max(0, Number($('set-conversionRate').value) || 0)) / 100,
       plan: $('set-plan').value,
     }),
   });
