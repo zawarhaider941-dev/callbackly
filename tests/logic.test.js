@@ -245,3 +245,87 @@ test('countTextBacksThisMonth counts only this month, sent/queued, non-demo', ()
   assert.strictEqual(L.countTextBacksThisMonth(messages, ref.getTime()), 2);
   assert.strictEqual(L.countTextBacksThisMonth([], ref.getTime()), 0);
 });
+
+/* ---- Revenue Recovery Dashboard summary ---- */
+test('recoverySummary counts the 5 owner questions from recorded data', () => {
+  const iso = (ms) => new Date(now + ms).toISOString();
+  const s = L.recoverySummary({
+    leads: [
+      { status: 'booked', source: 'missed-call', createdAt: iso(-2 * L.DAY), jobValue: 800 },
+      { status: 'booked', source: 'missed-call', createdAt: iso(-40 * L.DAY) },
+      { status: 'texted', source: 'missed-call', createdAt: iso(-1 * L.DAY) },
+      { status: 'new', source: 'manual', createdAt: iso(-1 * L.DAY) },
+    ],
+    messages: [
+      { type: 'missedCall', status: 'queued' },
+      { type: 'day1', status: 'sent' }, { type: 'quoteDay2', status: 'queued' },
+      { type: 'invoiceDue', status: 'queued', invoiceId: 'inv-paid' },
+      { type: 'review', status: 'queued' }, { type: 'review', status: 'skipped' },
+    ],
+    quotes: [
+      { status: 'sent', amount: 1000 }, { status: 'viewed', amount: 500 },
+      { status: 'accepted', amount: 2400 },
+    ],
+    invoices: [
+      { id: 'inv-open', status: 'unpaid', amount: 450, dueDate: iso(2 * L.DAY) },
+      { id: 'inv-over', status: 'unpaid', amount: 1200, dueDate: iso(-8 * L.DAY) },
+      { id: 'inv-paid', status: 'paid', amount: 700, dueDate: iso(-20 * L.DAY), remindersSent: { invoicePre3: true } },
+      { id: 'inv-paid-unchased', status: 'paid', amount: 300, dueDate: iso(-20 * L.DAY), remindersSent: {} },
+    ],
+    appointments: [
+      { status: 'booked', startsAt: iso(20 * 3600e3) },
+      { status: 'confirmed', startsAt: iso(3 * L.DAY) },
+      { status: 'booked', startsAt: iso(-1 * L.DAY) },
+      { status: 'no-show', startsAt: iso(-2 * L.DAY) },
+    ],
+  }, { avgJobValue: 350 }, now);
+  assert.deepStrictEqual(s.missedCalls, { total: 3, last30Days: 2 });
+  assert.deepStrictEqual(s.quotesAwaitingResponse, { count: 2, totalValue: 1500 });
+  assert.strictEqual(s.unpaidInvoices.count, 2);
+  assert.strictEqual(s.unpaidInvoices.totalOutstanding, 1650);
+  assert.strictEqual(s.unpaidInvoices.overdueCount, 1);
+  assert.strictEqual(s.unpaidInvoices.overdueTotal, 1200);
+  assert.deepStrictEqual(s.customersRecontacted, { total: 6, leadsRecontacted: 3, followupsSent: 3 });
+  assert.deepStrictEqual(s.appointmentsAtRisk, { upcomingUnconfirmed: 1, noShows: 1 });
+  assert.strictEqual(s.reviewsRequested, 1);
+});
+
+test('recoverySummary estimate: recorded vs estimated, labelled, formula basis', () => {
+  const s = L.recoverySummary({
+    leads: [
+      { status: 'booked', source: 'missed-call', createdAt: new Date(now).toISOString(), jobValue: 800 },
+      { status: 'booked', source: 'missed-call', createdAt: new Date(now).toISOString() },
+      { status: 'booked', source: 'missed-call', createdAt: new Date(now).toISOString(), value: 0 },
+    ],
+    messages: [],
+    quotes: [],
+    invoices: [
+      { id: 'a', status: 'paid', amount: 700, dueDate: new Date(now).toISOString(), remindersSent: { invoiceDue: true } },
+      { id: 'b', status: 'paid', amount: 300, dueDate: new Date(now).toISOString(), remindersSent: {} },
+    ],
+    appointments: [],
+  }, { avgJobValue: 350 }, now);
+  const p = s.potentialRevenueRecovered;
+  assert.strictEqual(p.label, 'estimate');
+  assert.strictEqual(p.isEstimate, true);
+  assert.strictEqual(p.recordedBookedRevenue, 800);       // recorded job value
+  assert.strictEqual(p.estimatedBookedRevenue, 700);      // 2 booked x $350 avg
+  assert.strictEqual(p.recordedPaidChasedInvoices, 700);  // unchased $300 excluded
+  assert.strictEqual(p.recordedTotal, 1500);
+  assert.strictEqual(p.estimatedTotal, 2200);
+  assert.strictEqual(p.basis.bookedCount, 3);
+  assert.strictEqual(p.basis.bookedWithRecordedValue, 1);
+  assert.strictEqual(p.basis.bookedWithoutRecordedValue, 2);
+  assert.strictEqual(p.basis.avgJobValue, 350);
+  assert.strictEqual(p.basis.paidChasedInvoiceCount, 1);
+  assert.ok(p.basis.formula.includes('average job value'));
+  assert.ok(/not a promise/i.test(p.basis.note));
+});
+
+test('recoverySummary empty data is all zeros, still labelled estimate', () => {
+  const s = L.recoverySummary({}, {}, now);
+  assert.strictEqual(s.missedCalls.total, 0);
+  assert.strictEqual(s.potentialRevenueRecovered.estimatedTotal, 0);
+  assert.strictEqual(s.potentialRevenueRecovered.label, 'estimate');
+  assert.strictEqual(s.potentialRevenueRecovered.basis.avgJobValue, 350); // default
+});

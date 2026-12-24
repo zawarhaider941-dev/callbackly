@@ -1,8 +1,8 @@
 # CallBackly
 
-**Revenue recovery software for plumbers and HVAC — recover missed customers, unpaid invoices and lost bookings.**
+**CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments.**
 
-CallBackly is revenue recovery software (not SMS automation) for local service businesses, in target order: plumbers, HVAC contractors, electricians, dentists, salons. It is a revenue-recovery suite built from ranked owner-problem research (62 problem instances collected 2026-12-24, scored out of 25): Google reviews never arrive (21), appointment no-shows (21), quote follow-up never happens (21), missed calls on the job (20), overdue invoices never chased (19). One dashboard runs all five follow-ups: missed-call text-back, quote follow-up, invoice chasing, appointment reminders, and review requests.
+CallBackly is revenue recovery software (not SMS automation) for local service businesses, in target order: plumbers, HVAC contractors, electricians, dentists, salons. The objective is not selling software; it is helping business owners identify and recover their lost revenue. It is a revenue-recovery suite built from ranked owner-problem research (62 problem instances collected 2026-12-24, scored out of 25): Google reviews never arrive (21), appointment no-shows (21), quote follow-up never happens (21), missed calls on the job (20), overdue invoices never chased (19). One dashboard runs all five follow-ups: missed-call text-back, quote follow-up, invoice chasing, appointment reminders, and review requests.
 
 ## Why businesses pay for this
 
@@ -23,7 +23,8 @@ Plan limits are enforced by the server, not just copy: when the monthly text-bac
 
 ## Features
 
-- **Landing page** with pricing toggle (monthly/yearly) and a live ROI calculator
+- **Landing page** with pricing toggle (monthly/yearly) and a live ROI calculator (labelled estimate)
+- **Revenue Recovery Dashboard** (hero feature): one panel answering the owner's 5 questions from recorded data — calls missed (last 30 days + all time), quotes with no response (+ value waiting), unpaid invoices (+ total outstanding), customers recontacted (leads + follow-ups sent), and potential revenue recovered as a clearly labelled estimate with its basis shown. Also appointments at risk (upcoming unconfirmed, no-shows) and reviews requested. Served by `GET /api/recovery-summary`
 - **Dashboard**: stats (missed calls, texts, replies, booked, reviews asked, estimated recovered revenue), lead inbox with status pipeline (new → texted → replied → booked / lost), manual lead entry, missed-call simulator
 - **Message templates** with `{name}` `{business}` `{link}` variables
 - **Review link builder**: paste a Google review link, get a copyable request message and a printable counter card
@@ -77,6 +78,7 @@ Any host that runs a long-lived Node process works: a $5 VPS, Railway, Render, F
 | `GET/PUT /api/templates` | Message templates |
 | `GET/PUT /api/settings` | Business name, phone, review link, plan |
 | `GET /api/stats` | Dashboard statistics, incl. plan, usedThisMonth, limit, trial days left |
+| `GET /api/recovery-summary` | Revenue Recovery Dashboard: missed calls, quotes awaiting response, unpaid invoices, customers recontacted, appointments at risk, reviews requested, potential revenue recovered (labelled estimate with basis) |
 | `POST /api/webhook/missed-call` | Twilio form fields or JSON `{phone, name}` |
 | `POST /api/webhook/sms` | Inbound SMS (STOP handling, replies) |
 | `GET/POST /api/quotes` · `PATCH/DELETE /api/quotes/:id` | Quote follow-up module |
@@ -88,10 +90,23 @@ Any host that runs a long-lived Node process works: a $5 VPS, Railway, Render, F
 
 ## Positioning rules
 
-- CallBackly is **revenue recovery software**, not SMS automation. The promise is recovering missed customers, unpaid invoices and lost bookings.
-- **No guaranteed recovered revenue claims** — in the product, landing page, or sales material — until measured customer data exists. The ROI calculator is an estimate from the user's own inputs, labelled as such.
+CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments. It is **revenue recovery software**, not SMS automation, and not just a cheap $19/month tool: the Revenue Recovery Dashboard shows owners their missed calls, unanswered quotes, unpaid invoices, recontacted customers and estimated recovered revenue. The objective is not selling software; it is helping business owners identify and recover their lost revenue.
+
+### The 5 non-negotiable rules
+
+1. No fake statistics.
+2. No guaranteed revenue claims.
+3. ROI calculator clearly labelled as an estimate.
+4. Competitor pricing always based on current verified pricing.
+5. SMS delivery, compliance and operating costs tested before product launch.
+
 - Sourced market stats used on the landing page: 69% of missed calls got no callback within 48 hours (Quo, 16.7M missed calls, 2026); 59% of small businesses have invoices overdue 30+ days, average $17.7K owed (Intuit QuickBooks 2026 Late Payments Report).
+- Potential revenue recovered is always labelled an estimate with its basis: recorded booked job values + (booked jobs without a recorded value × average job value from settings) + recorded amounts of paid invoices that were chased.
 - **Self-built, not white-label.** CallBackly is our own codebase: zero platform cost and full control over features and pricing. SMS runs through Twilio when live; no automation platform takes a cut or sets the limits.
+
+### Launch order
+
+Working product first, then real-world testing, then paid launch. A beautiful dashboard alone is not product validation: SMS delivery, compliance and operating costs must be tested with real businesses before charging.
 
 ## Honest status
 

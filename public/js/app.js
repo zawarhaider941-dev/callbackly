@@ -20,8 +20,31 @@ document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click',
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + tab.dataset.panel));
 }));
 
+/* Revenue Recovery panel: the owner's 5 questions, big numbers.
+   Potential revenue recovered is always labelled an estimate with
+   its basis shown underneath. */
+async function loadRecovery() {
+  const { summary: s } = await api('/api/recovery-summary');
+  const p = s.potentialRevenueRecovered;
+  const cards = [
+    [s.missedCalls.last30Days, `Calls missed (last 30 days) · ${s.missedCalls.total} all time`],
+    [s.quotesAwaitingResponse.count, `Quotes with no response · $${s.quotesAwaitingResponse.totalValue.toLocaleString()} waiting`],
+    [s.unpaidInvoices.count, `Unpaid invoices · $${s.unpaidInvoices.totalOutstanding.toLocaleString()} outstanding`],
+    [s.customersRecontacted.total, `Customers recontacted · ${s.customersRecontacted.leadsRecontacted} leads + ${s.customersRecontacted.followupsSent} follow-ups`],
+    ['$' + p.estimatedTotal.toLocaleString(), 'Potential revenue recovered (estimate)'],
+  ];
+  $('recoveryStats').innerHTML = cards.map(([n, l]) =>
+    `<div class="stat"><div class="n" style="font-size:2.2rem">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('recoveryBasis').textContent =
+    `Estimate basis: $${p.recordedTotal.toLocaleString()} recorded (booked jobs with a recorded value + paid invoices that were chased) ` +
+    `+ $${p.estimatedBookedRevenue.toLocaleString()} estimated (${p.basis.bookedWithoutRecordedValue} booked jobs x $${p.basis.avgJobValue.toLocaleString()} average job value from settings). ` +
+    `Appointments at risk: ${s.appointmentsAtRisk.upcomingUnconfirmed} upcoming unconfirmed, ${s.appointmentsAtRisk.noShows} no-shows. ` +
+    `Reviews requested: ${s.reviewsRequested}. This is an estimate from recorded activity, not a promise of recovered revenue.`;
+}
+
 async function loadStats() {
   const { stats, demoMode } = await api('/api/stats');
+  loadRecovery().catch((e) => toast(e.message));
   $('demoBanner').style.display = demoMode ? 'block' : 'none';
   const cards = [
     [stats.missedCalls, 'Missed calls caught'],

@@ -18,6 +18,18 @@ Good targets: businesses with a Google listing, 4+ stars, under ~150 reviews, a 
 - Free $0 (5 text-backs/mo, no card), Starter $19/mo, Growth $39/mo, Pro $79/mo; 14-day free Growth trial, no contract
 - No contract. "One recovered job can pay for it. The free calls let you measure it on your own numbers before paying."
 
+## Positioning and the 5 non-negotiable rules
+
+CallBackly helps plumbers and HVAC businesses recover revenue lost through missed calls, forgotten follow-ups, unpaid invoices and missed appointments. Do not sell it as a cheap $19/month texting tool. Sell the Revenue Recovery Dashboard: how many calls were missed, how many quotes got no response, how many invoices are unpaid, how many customers were recontacted, and how much potential revenue was recovered (labelled estimate). The objective is not selling software; it is helping business owners identify and recover their lost revenue.
+
+1. No fake statistics.
+2. No guaranteed revenue claims.
+3. ROI calculator clearly labelled as an estimate.
+4. Competitor pricing always based on current verified pricing.
+5. SMS delivery, compliance and operating costs tested before product launch.
+
+Launch order: working product, then real-world testing, then paid launch. A beautiful dashboard alone is not product validation.
+
 ## Rules before any outreach
 
 - **No spam.** No purchased lists, no bulk blasts, no fake reviews, no pretending to be a customer.

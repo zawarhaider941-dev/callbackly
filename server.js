@@ -379,6 +379,11 @@ async function handleApi(req, res, url) {
       demoMode: !twilioConfigured(),
     });
   }
+  /* Revenue Recovery Dashboard: recorded counts + clearly labelled
+     estimate (see lib/logic.js recoverySummary for the formula). */
+  if (p === '/api/recovery-summary' && method === 'GET') {
+    return sendJson(res, 200, { summary: L.recoverySummary(db, db.settings), demoMode: !twilioConfigured() });
+  }
   if (p === '/api/messages' && method === 'GET') return sendJson(res, 200, { messages: db.messages.slice(-100) });
 
   /* Twilio voice webhook (form fields From/To/CallStatus) or JSON {phone,name}.
