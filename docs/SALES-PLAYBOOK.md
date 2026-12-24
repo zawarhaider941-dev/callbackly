@@ -1,0 +1,73 @@
+# CallBackly Sales Playbook
+
+## Who to pitch (in order)
+
+1. **Plumbers and HVAC** — highest job values ($300–$1,500), always on jobs, miss the most calls. One recovered job = 6+ months of subscription. Best first niche.
+2. **Dentists and clinics** — front desk overwhelmed, appointment value high, reviews matter for Google Maps ranking.
+3. **Salons, bakeries, auto shops** — lower job value but heavy phone traffic and review-driven.
+
+Good targets: businesses with a Google listing, 4+ stars, under ~150 reviews, a real phone number, and no online booking. Skip chains with call centers.
+
+## The offer
+
+- 14-day free trial, set up for them in 10 minutes
+- Free $0 (5 text-backs/mo, no card), Starter $19/mo, Growth $39/mo, Pro $79/mo; 14-day free Growth trial, no contract
+- No contract. "One recovered job pays for it. If it doesn't, cancel."
+
+## Rules before any outreach
+
+- **No spam.** No purchased lists, no bulk blasts, no fake reviews, no pretending to be a customer.
+- Contact businesses through channels they publish for business inquiries (their website contact email/form, Instagram/Facebook business page, or walk in).
+- One follow-up maximum if no reply. A "no" is final.
+- Never text a business's customers without the business being a paying, consenting client and A2P 10DLC registration complete.
+
+## Script 1 — Email (short, specific)
+
+Subject: missed calls at {Business}?
+
+Hi {Owner name},
+
+I help local {plumbing} companies catch the calls they miss while on a job. When a call goes unanswered, the caller instantly gets a text from your business — "Sorry we missed you, how can we help?" — so they book with you instead of the next company on Google.
+
+It also follows up automatically and asks happy customers for a Google review.
+
+First 5 missed calls free every month, then $19/month, 14-day free trial of everything, no card, no contract. I set it up for you in 10 minutes. One recovered job pays for months of it.
+
+Worth a 5-minute demo this week?
+
+— Zawar, CallBackly
+
+## Script 2 — Instagram / Facebook DM (to the business page)
+
+Hi! Quick question — when your team is on a job and a call goes unanswered, what happens to that customer?
+
+I built CallBackly: it texts missed callers back within seconds so they don't call a competitor, then follows up and asks for Google reviews automatically.
+
+Free 14-day trial, I set it up for you. Want me to show you the 2-minute demo?
+
+## Script 3 — Walk-in (30 seconds)
+
+"Hi, I'm Zawar. I help {plumbers} in {city} stop losing jobs to missed calls. When you can't answer, the caller gets an instant text from your business so they wait for you instead of calling someone else. Your first 5 missed calls each month are free, then it's $19 a month with a free 2-week trial of everything, no card and no contract, and I set it up myself. Can I show you on my phone? It takes one minute."
+
+Then demo: call the demo number, don't answer, show the text arrive. The live demo closes more than any pitch.
+
+## Objection handling
+
+- **"We answer our phones."** — "Great. What about after hours, weekends, and when both lines are busy? That's where the trial proves itself. The dashboard shows exactly how many were caught."
+- **"What does it cost?"** — "Nothing to start: 5 free text-backs a month and a 14-day free trial, no card. After that $19 a month, cancel anytime. One job is $300+, so one recovered job pays for over a year of it."
+- **"My customers don't text."** — "They texted first by calling. The reply rate on missed-call texts is high because they just tried to reach you."
+- **"I already have a CRM."** — "CallBackly isn't a CRM. It's one job: catch missed calls and ask for reviews. It runs itself."
+- **"Send me information."** — Send the one-page summary + demo link, and book a specific follow-up day. Vague = dead.
+
+## First 10 customers plan
+
+1. **Days 1–3:** Build a list of 50 local plumbers/HVAC from Google Maps (name, owner if public, phone, email/Instagram, review count). Personalize the first line of every message.
+2. **Days 4–7:** Contact 15/day (email + DM mix). Goal: 5 demo calls. Track replies in a simple sheet: contacted / replied / demo / trial / paid.
+3. **Week 2:** Run trials. Set up each business yourself (templates, review link). Check in on day 3 and day 10 with their real numbers from the dashboard: "You caught 9 missed calls, 4 replied, 2 booked."
+4. **Convert:** On day 12, ask for the card. Yearly plan = 2 months free as the sweetener.
+5. **After 3 paying customers:** ask each for one referral to another trade business and (with permission) a testimonial. Never invent testimonials.
+6. **Repeat** in the next city/niche with the same list method. 10 customers at $19–$39 = $190–$390/month recurring; the free tier is the funnel, Growth/Pro upgrades are where the money is. Cheap price means volume and low churn matter more than squeezing each shop.
+
+## What success looks like honestly
+
+Expect roughly: 50 contacts → 5–10 replies → 3–5 demos → 1–3 trials → 1 paying customer. That is normal for cold outreach to local businesses. The product must be demoed live; the missed-call text arriving in seconds is the pitch.

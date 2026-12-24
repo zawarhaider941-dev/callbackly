@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallBackly Dashboard</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="demo-banner" id="demoBanner">Demo mode — sample data, no real texts are sent. Connect Twilio to go live.</div>
+<header><div class="wrap nav">
+  <div class="logo">Call<span>Backly</span></div>
+  <nav><span id="bizName" style="color:var(--muted)"></span><a href="/">Back to site</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="card" id="planCard" style="margin-top:24px"></div>
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs no-print">
+    <button class="tab active" data-panel="leads">Lead inbox</button>
+    <button class="tab" data-panel="quotes">Quotes</button>
+    <button class="tab" data-panel="invoices">Invoices</button>
+    <button class="tab" data-panel="appointments">Appointments</button>
+    <button class="tab" data-panel="templates">Message templates</button>
+    <button class="tab" data-panel="reviews">Review link</button>
+    <button class="tab" data-panel="settings">Settings</button>
+  </div>
+
+  <div class="panel active" id="panel-leads">
+    <div class="two" style="margin-bottom:18px">
+      <div class="card">
+        <h3>Add a lead manually</h3>
+        <label>Name</label><input id="newName" placeholder="Customer name">
+        <label>Phone</label><input id="newPhone" placeholder="+1 555 000 0000">
+        <p style="margin-top:16px"><button class="btn small" id="addLead">Add lead</button></p>
+      </div>
+      <div class="card">
+        <h3>Automation</h3>
+        <p style="color:var(--muted)">Missed-call follow-ups, quote follow-ups, invoice reminders, appointment reminders and review requests run hourly on their own. Run them right now to see who is due:</p>
+        <p style="margin-top:14px"><button class="btn small" id="runFollowups">Run follow-ups now</button></p>
+        <p class="hint" id="followupResult"></p>
+        <p class="hint" style="margin-top:10px">Simulate a missed call:</p>
+        <label>Caller phone</label><input id="simPhone" placeholder="+1 555 014 0000">
+        <p style="margin-top:12px"><button class="btn small ghost" id="simCall">Simulate missed call</button></p>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Customer</th><th>Phone</th><th>Source</th><th>Status</th><th>Last reply / notes</th><th>Move to</th></tr></thead>
+      <tbody id="leadsBody"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-quotes">
+    <div class="card" style="margin-bottom:18px">
+      <h3>Add a quote</h3>
+      <p class="hint">Follow-ups run automatically on day 2, day 5 and day 10. Marking accepted or declined stops them.</p>
+      <div class="two">
+        <div><label>Customer</label><input id="q-name" placeholder="Customer name"></div>
+        <div><label>Amount ($)</label><input id="q-amount" type="number" min="0" placeholder="1200"></div>
+        <div><label>Email (preferred)</label><input id="q-email" placeholder="customer@example.com"></div>
+        <div><label>Phone</label><input id="q-phone" placeholder="+1 555 000 0000"></div>
+      </div>
+      <p style="margin-top:14px"><button class="btn small" id="addQuote">Add quote</button></p>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Customer</th><th>Amount</th><th>Sent</th><th>Contact</th><th>Status</th><th>Move to</th></tr></thead>
+      <tbody id="quotesBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel" id="panel-invoices">
+    <div class="card" style="margin-bottom:18px">
+      <h3>Add an invoice</h3>
+      <p class="hint">Reminders run 3 days before due, on the due date, then 7 and 14 days overdue. Marking paid stops them.</p>
+      <div class="two">
+        <div><label>Customer</label><input id="i-name" placeholder="Customer name"></div>
+        <div><label>Amount ($)</label><input id="i-amount" type="number" min="0" placeholder="450"></div>
+        <div><label>Due date</label><input id="i-due" type="date"></div>
+        <div><label>Email (preferred)</label><input id="i-email" placeholder="billing@example.com"></div>
+        <div><label>Phone</label><input id="i-phone" placeholder="+1 555 000 0000"></div>
+      </div>
+      <p style="margin-top:14px"><button class="btn small" id="addInvoice">Add invoice</button></p>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Customer</th><th>Amount</th><th>Due</th><th>Contact</th><th>Status</th><th>Move to</th></tr></thead>
+      <tbody id="invoicesBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel" id="panel-appointments">
+    <div class="card" style="margin-bottom:18px">
+      <h3>Add an appointment</h3>
+      <p class="hint">Reminders run 24 hours and 2 hours before. Customers reply CONFIRM and it shows here. No-shows are tracked.</p>
+      <div class="two">
+        <div><label>Customer</label><input id="a-name" placeholder="Customer name"></div>
+        <div><label>Service</label><input id="a-service" placeholder="Water heater service"></div>
+        <div><label>Date and time</label><input id="a-when" type="datetime-local"></div>
+        <div><label>Email (preferred)</label><input id="a-email" placeholder="customer@example.com"></div>
+        <div><label>Phone</label><input id="a-phone" placeholder="+1 555 000 0000"></div>
+      </div>
+      <p style="margin-top:14px"><button class="btn small" id="addAppointment">Add appointment</button></p>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Customer</th><th>Service</th><th>When</th><th>Contact</th><th>Status</th><th>Move to</th></tr></thead>
+      <tbody id="appointmentsBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel" id="panel-templates">
+    <div class="card">
+      <h3>Message templates</h3>
+      <p class="hint">Variables you can use: <strong>{name}</strong> customer first name, <strong>{business}</strong> your business name, <strong>{link}</strong> your Google review link, <strong>{amount}</strong> quote/invoice amount, <strong>{date}</strong> due or appointment date, <strong>{service}</strong> appointment service.</p>
+      <label>Missed-call text-back (sent within seconds)</label>
+      <textarea id="tpl-missedCall"></textarea>
+      <label>Follow-up day 1 (no reply after 24 hours)</label>
+      <textarea id="tpl-day1"></textarea>
+      <label>Follow-up day 3 (no reply after 72 hours)</label>
+      <textarea id="tpl-day3"></textarea>
+      <label>Review request (after a booked job)</label>
+      <textarea id="tpl-review"></textarea>
+      <label>Quote follow-up day 2</label><textarea id="tpl-quoteDay2"></textarea>
+      <label>Quote follow-up day 5</label><textarea id="tpl-quoteDay5"></textarea>
+      <label>Quote follow-up day 10</label><textarea id="tpl-quoteDay10"></textarea>
+      <label>Invoice reminder 3 days before due</label><textarea id="tpl-invoicePre3"></textarea>
+      <label>Invoice reminder on due date</label><textarea id="tpl-invoiceDue"></textarea>
+      <label>Invoice reminder 7 days overdue</label><textarea id="tpl-invoiceOverdue7"></textarea>
+      <label>Invoice reminder 14 days overdue</label><textarea id="tpl-invoiceOverdue14"></textarea>
+      <label>Appointment reminder 24 hours before</label><textarea id="tpl-appt24"></textarea>
+      <label>Appointment reminder 2 hours before</label><textarea id="tpl-appt2"></textarea>
+      <p style="margin-top:16px"><button class="btn small" id="saveTemplates">Save templates</button></p>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-reviews">
+    <div class="card no-print">
+      <h3>Google review link builder</h3>
+      <p class="hint">Paste your Google review link (Google Business Profile &rarr; Ask for reviews &rarr; copy link). We build the request message and a printable counter card.</p>
+      <label>Your Google review link</label>
+      <input id="reviewLink" placeholder="https://g.page/r/your-business/review">
+      <label>Request message customers receive</label>
+      <textarea id="reviewMsg" readonly></textarea>
+      <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn small" id="copyReview">Copy message</button>
+        <button class="btn small ghost" id="saveReviewLink">Save link</button>
+        <button class="btn small ghost" onclick="window.print()">Print counter card</button>
+      </p>
+      <p class="hint">Note: the card prints your short link in large type. A scannable QR code needs to be generated from your final link (free generators exist, or ask us) — we never print a fake QR.</p>
+    </div>
+    <div class="review-card" id="reviewCard">
+      <div class="stars">★★★★★</div>
+      <h3 id="cardBiz">Your Business</h3>
+      <p>Happy with our work? A quick Google review helps our small business more than you know.</p>
+      <div class="link" id="cardLink">your review link</div>
+      <p style="color:#475569;font-size:.9rem">Type the link into your phone browser. It takes 30 seconds. Thank you!</p>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="card">
+      <h3>Business settings</h3>
+      <label>Business name</label><input id="set-businessName">
+      <label>Business phone</label><input id="set-phone">
+      <label>Google review link</label><input id="set-reviewLink">
+      <label>Average job value ($) — used for recovered revenue estimate</label><input id="set-avgJobValue" type="number" min="1">
+      <label>Plan</label>
+      <select id="set-plan">
+        <option value="free">Free — $0, 5 text-backs/month</option>
+        <option value="starter">Starter — $19/month, 100 text-backs</option>
+        <option value="growth">Growth — $39/month, 500 text-backs</option>
+        <option value="pro">Pro — $79/month, unlimited text-backs</option>
+      </select>
+      <p class="hint">Same bundle owners pay $299–599/month for, from $19, no contract. Billing is not wired yet, so changing plan here is demo only.</p>
+      <p style="margin-top:16px"><button class="btn small" id="saveSettings">Save settings</button></p>
+      <p class="hint" id="twilioState"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
