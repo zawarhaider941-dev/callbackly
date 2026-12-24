@@ -2,9 +2,13 @@
 
 ## Who to pitch (in order)
 
-1. **Plumbers and HVAC** — highest job values ($300–$1,500), always on jobs, miss the most calls. One recovered job = 6+ months of subscription. Best first niche.
-2. **Dentists and clinics** — front desk overwhelmed, appointment value high, reviews matter for Google Maps ranking.
-3. **Salons, bakeries, auto shops** — lower job value but heavy phone traffic and review-driven.
+Target order (revenue recovery first, plumbers and HVAC lead):
+
+1. **Plumbers** — missed calls are lost emergency jobs, highest urgency.
+2. **HVAC contractors** — seasonal call surges, high job values ($300–$1,500).
+3. **Electricians** — same on-the-job pattern, quote-heavy.
+4. **Dentists** — no-shows and reviews drive revenue.
+5. **Salons** — bookings and reminders, lower ticket but heavy volume.
 
 Good targets: businesses with a Google listing, 4+ stars, under ~150 reviews, a real phone number, and no online booking. Skip chains with call centers.
 
@@ -12,7 +16,7 @@ Good targets: businesses with a Google listing, 4+ stars, under ~150 reviews, a 
 
 - 14-day free trial, set up for them in 10 minutes
 - Free $0 (5 text-backs/mo, no card), Starter $19/mo, Growth $39/mo, Pro $79/mo; 14-day free Growth trial, no contract
-- No contract. "One recovered job pays for it. If it doesn't, cancel."
+- No contract. "One recovered job can pay for it. The free calls let you measure it on your own numbers before paying."
 
 ## Rules before any outreach
 
@@ -27,11 +31,11 @@ Subject: missed calls at {Business}?
 
 Hi {Owner name},
 
-I help local {plumbing} companies catch the calls they miss while on a job. When a call goes unanswered, the caller instantly gets a text from your business — "Sorry we missed you, how can we help?" — so they book with you instead of the next company on Google.
+I help local {plumbing} companies recover revenue they already paid to win — missed customers, unpaid invoices and lost bookings. When a call goes unanswered, the caller instantly gets a text from your business — "Sorry we missed you, how can we help?" — so they book with you instead of the next company on Google.
 
 It also follows up automatically and asks happy customers for a Google review.
 
-First 5 missed calls free every month, then $19/month, 14-day free trial of everything, no card, no contract. I set it up for you in 10 minutes. One recovered job pays for months of it.
+First 5 missed calls free every month, then $19/month, 14-day free trial of everything, no card, no contract. I set it up for you in 10 minutes. One recovered job can pay for months of it, and the free calls show your real numbers first.
 
 Worth a 5-minute demo this week?
 
@@ -41,22 +45,23 @@ Worth a 5-minute demo this week?
 
 Hi! Quick question — when your team is on a job and a call goes unanswered, what happens to that customer?
 
-I built CallBackly: it texts missed callers back within seconds so they don't call a competitor, then follows up and asks for Google reviews automatically.
+I built CallBackly, revenue recovery software for {plumbers}: it texts missed callers back within seconds, chases quotes and unpaid invoices, reminds appointments and asks for Google reviews automatically.
 
 Free 14-day trial, I set it up for you. Want me to show you the 2-minute demo?
 
 ## Script 3 — Walk-in (30 seconds)
 
-"Hi, I'm Zawar. I help {plumbers} in {city} stop losing jobs to missed calls. When you can't answer, the caller gets an instant text from your business so they wait for you instead of calling someone else. Your first 5 missed calls each month are free, then it's $19 a month with a free 2-week trial of everything, no card and no contract, and I set it up myself. Can I show you on my phone? It takes one minute."
+"Hi, I'm Zawar. I help {plumbers} in {city} recover missed customers, unpaid invoices and lost bookings. When you can't answer, the caller gets an instant text from your business so they wait for you instead of calling someone else. Your first 5 missed calls each month are free, then it's $19 a month with a free 2-week trial of everything, no card and no contract, and I set it up myself. Can I show you on my phone? It takes one minute."
 
 Then demo: call the demo number, don't answer, show the text arrive. The live demo closes more than any pitch.
 
 ## Objection handling
 
 - **"We answer our phones."** — "Great. What about after hours, weekends, and when both lines are busy? That's where the trial proves itself. The dashboard shows exactly how many were caught."
-- **"What does it cost?"** — "Nothing to start: 5 free text-backs a month and a 14-day free trial, no card. After that $19 a month, cancel anytime. One job is $300+, so one recovered job pays for over a year of it."
+- **"What does it cost?"** — "Nothing to start: 5 free text-backs a month and a 14-day free trial, no card. After that $19 a month, cancel anytime. One job is $300+, so one recovered job can pay for over a year of it — and the free calls measure it first."
 - **"My customers don't text."** — "They texted first by calling. The reply rate on missed-call texts is high because they just tried to reach you."
-- **"I already have a CRM."** — "CallBackly isn't a CRM. It's one job: catch missed calls and ask for reviews. It runs itself."
+- **"I already use Jobber / GoHighLevel."** — "Keep it. CallBackly sits beside it and does one job: revenue recovery — missed customers, unpaid invoices, lost bookings. It is cheaper, has no contract, and your first 5 missed calls every month are free, so you can prove it on your own numbers before paying anything."
+- **"I already have a CRM."** — "CallBackly isn't a CRM. It's revenue recovery that runs itself beside what you have."
 - **"Send me information."** — Send the one-page summary + demo link, and book a specific follow-up day. Vague = dead.
 
 ## First 10 customers plan

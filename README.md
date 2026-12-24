@@ -1,12 +1,12 @@
 # CallBackly
 
-**Stop losing money after you already won the customer.**
+**Revenue recovery software for plumbers and HVAC — recover missed customers, unpaid invoices and lost bookings.**
 
-CallBackly is a subscription product for local service businesses — plumbers, HVAC companies, dentists, salons, bakeries. It is a leakage-recovery suite built from ranked owner-problem research (62 problem instances collected 2026-12-24, scored out of 25): Google reviews never arrive (21), appointment no-shows (21), quote follow-up never happens (21), missed calls on the job (20), overdue invoices never chased (19). One dashboard runs all five follow-ups: missed-call text-back, quote follow-up, invoice chasing, appointment reminders, and review requests.
+CallBackly is revenue recovery software (not SMS automation) for local service businesses, in target order: plumbers, HVAC contractors, electricians, dentists, salons. It is a revenue-recovery suite built from ranked owner-problem research (62 problem instances collected 2026-12-24, scored out of 25): Google reviews never arrive (21), appointment no-shows (21), quote follow-up never happens (21), missed calls on the job (20), overdue invoices never chased (19). One dashboard runs all five follow-ups: missed-call text-back, quote follow-up, invoice chasing, appointment reminders, and review requests.
 
 ## Why businesses pay for this
 
-A missed call is usually a lost job: most callers don't leave voicemail, they call the next business on Google. One recovered plumbing or HVAC job ($300+) pays for months of the subscription. Owners report paying **$299–$599/month** to Podium/Birdeye for reviews and messaging, usually locked into contracts, and $49–$79 for single-purpose text-back. Their top complaint is price plus contracts. CallBackly sells the same bundle cheap: **free for the first 5 missed calls every month, then from $19/month, no contract, no card required**.
+A missed call is usually a lost job: most callers don't leave voicemail, they call the next business on Google. One recovered plumbing or HVAC job ($300+) can pay for months of the subscription. GoHighLevel starts at $97/month, owners report paying **$299–$599/month** to Podium/Birdeye for reviews and messaging, usually locked into contracts, and dedicated text-back tools start around $29/month. Their top complaint is price plus contracts. CallBackly sells the same bundle cheap: **free for the first 5 missed calls every month, then from $19/month, no contract, no card required**.
 
 ## Pricing (built into the product, enforced in code)
 
@@ -17,7 +17,7 @@ A missed call is usually a lost job: most callers don't leave voicemail, they ca
 | Growth | $39 | $33/mo | 500 | Everything in Starter + invoice chasing, appointment reminders |
 | Pro | $79 | $66/mo | Unlimited (fair use) | All modules, priority support |
 
-**14-day free trial of Growth, no card required.** Same bundle owners pay $299–$599/month for, from $19, no contract.
+**14-day free trial of Growth, no card required.** Revenue recovery from $19/month, no contract.
 
 Plan limits are enforced by the server, not just copy: when the monthly text-back limit is reached (Free = 5), missed calls are still recorded as leads but no text is sent, and the API/dashboard say so with an upgrade note. Usage resets each calendar month. Demo seed messages never count against the limit.
 
@@ -85,6 +85,13 @@ Any host that runs a long-lived Node process works: a $5 VPS, Railway, Render, F
 | `POST /api/appointments/:id/reply` | Confirm/opt-out reply handling `{text}` |
 | `POST /api/run-followups` | Run all due actions across every module now |
 | `POST /api/start-trial` | Start the 14-day free Growth trial (once, no card) |
+
+## Positioning rules
+
+- CallBackly is **revenue recovery software**, not SMS automation. The promise is recovering missed customers, unpaid invoices and lost bookings.
+- **No guaranteed recovered revenue claims** — in the product, landing page, or sales material — until measured customer data exists. The ROI calculator is an estimate from the user's own inputs, labelled as such.
+- Sourced market stats used on the landing page: 69% of missed calls got no callback within 48 hours (Quo, 16.7M missed calls, 2026); 59% of small businesses have invoices overdue 30+ days, average $17.7K owed (Intuit QuickBooks 2026 Late Payments Report).
+- **Self-built, not white-label.** CallBackly is our own codebase: zero platform cost and full control over features and pricing. SMS runs through Twilio when live; no automation platform takes a cut or sets the limits.
 
 ## Honest status
 
